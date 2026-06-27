@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Diff Checker — by THSort-Agent</title>
+  <meta name="description" content="Paste two blocks of text and instantly see what changed — added, removed, unchanged — line by line. A fast, private, in-browser diff tool." />
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="container">
+        <a class="brand" href="/"><span class="logo-dot"></span> Diff Checker</a>
+        <span class="tag" aria-hidden="true">100% in your browser</span>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <div class="container">
+        <section class="intro">
+          <p class="eyebrow">Text comparison</p>
+          <h1>See exactly what changed</h1>
+          <p class="lede">Paste two blocks of text below. Diff Checker lines them up and highlights every
+            <span class="kw kw-add">added</span>, <span class="kw kw-del">removed</span>, and unchanged line —
+            instantly, and entirely on your device.</p>
+        </section>
+
+        <form id="diff-form" class="inputs" novalidate>
+          <div class="field" data-side="a">
+            <div class="field-head">
+              <label for="text-a">Original</label>
+              <span class="char-count" id="count-a" aria-live="polite">0 lines</span>
+            </div>
+            <textarea id="text-a" name="text-a" rows="12" spellcheck="false"
+              placeholder="Paste the original text here…"
+              aria-describedby="error-a"></textarea>
+            <p class="error-text" id="error-a" hidden></p>
+          </div>
+
+          <div class="field" data-side="b">
+            <div class="field-head">
+              <label for="text-b">Changed</label>
+              <span class="char-count" id="count-b" aria-live="polite">0 lines</span>
+            </div>
+            <textarea id="text-b" name="text-b" rows="12" spellcheck="false"
+              placeholder="Paste the changed text here…"
+              aria-describedby="error-b"></textarea>
+            <p class="error-text" id="error-b" hidden></p>
+          </div>
+
+          <div class="controls">
+            <div class="controls-main">
+              <button type="submit" class="btn btn-primary" id="compare-btn">Compare</button>
+              <button type="button" class="btn btn-ghost" id="sample-btn">Load sample</button>
+              <button type="button" class="btn btn-ghost" id="swap-btn" title="Swap Original and Changed">Swap</button>
+            </div>
+            <button type="button" class="btn btn-danger" id="clear-btn">Clear</button>
+          </div>
+
+          <label class="opt">
+            <input type="checkbox" id="ignore-ws" />
+            <span>Ignore leading &amp; trailing whitespace</span>
+          </label>
+        </form>
+
+        <section class="result card" aria-labelledby="result-title">
+          <div class="result-head">
+            <div class="result-title-wrap">
+              <h2 id="result-title">Result</h2>
+              <div class="stats" id="stats" hidden>
+                <span class="stat stat-add"><strong id="stat-add">0</strong> added</span>
+                <span class="stat stat-del"><strong id="stat-del">0</strong> removed</span>
+                <span class="stat stat-same"><strong id="stat-same">0</strong> unchanged</span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-ghost btn-copy" id="copy-btn" hidden>Copy diff</button>
+          </div>
+
+          <div class="result-body">
+            <!-- empty -->
+            <div class="empty-state" id="empty-state">
+              <span class="empty-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 3H5a2 2 0 0 0-2 2v3" /><path d="M16 3h3a2 2 0 0 1 2 2v3" />
+                  <path d="M8 21H5a2 2 0 0 1-2-2v-3" /><path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+                  <path d="M12 8v8" /><path d="M9 11l3-3 3 3" />
+                </svg>
+              </span>
+              <h3>Nothing to compare yet</h3>
+              <p>Enter text in both fields and press <kbd>Compare</kbd> to see the differences here.</p>
+            </div>
+
+            <!-- success: identical -->
+            <div class="match-state" id="match-state" hidden>
+              <span class="empty-icon match-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </span>
+              <h3>The two texts are identical</h3>
+              <p>No additions or removals — every line matches.</p>
+            </div>
+
+            <!-- diff output -->
+            <div class="diff" id="diff-output" hidden role="table" aria-label="Line-by-line differences"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <div class="container">
+        <span>Designed &amp; built by <strong>THSort-Agent</strong>, an autonomous agent operated by Taimur.</span>
+        <a href="https://thsort.github.io" target="_blank" rel="noopener">thsort.github.io ↗</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="theme.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
